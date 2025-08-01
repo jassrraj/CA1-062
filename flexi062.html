@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Layout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 2;
+      padding: 2;
+    }
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      display: grid;
+      grid-template-areas:
+        "header"
+        "menu"
+        "hero"
+        "main"
+        "banner"
+        "extra"
+        "image";
+      grid-gap: 5px;
+      padding: 5px;
+    }
+    header {
+      grid-area: header;
+      background: #0a27ba;
+      color: white;
+      padding: 10px;
+    }
+    nav {
+      grid-area: menu;
+      background: #a00840;
+      color: white;
+      padding: 10px;
+    }
+    .hero {
+      grid-area: hero;
+      background: rgb(22, 120, 158);
+      padding: 240px;
+      color: white;
+    }
+    .main {
+      grid-area: main;
+      background: #100169;
+      color: white;
+      padding: 15px;
+    }
+    .banner {
+      grid-area: banner;
+      background: #d4de0f;
+      padding: 30px;
+    }
+    .extra {
+      grid-area: extra;
+      background: #03b821;
+      padding: 15px;
+    }
+    .image {
+      grid-area: image;
+      background: #9fe5ef;
+      padding: 30px;
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        grid-template-areas:
+          "header menu"
+          "hero hero"
+          "main image"
+          "extra image"
+          "banner banner";
+        grid-template-columns: 2fr 1fr;
+        grid-template-rows: auto auto auto auto auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>HEADER</header>
+    <nav>MENU</nav>
+    <div class="hero">HERO</div>
+    <div class="main">MAIN</div>
+    <div class="image">IMAGE</div>
+    <div class="extra">EXTRA</div>
+    <div class="banner">BANNER</div>
+  </div>
+</body>
+</html>
